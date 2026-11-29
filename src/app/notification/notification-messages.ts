@@ -42,6 +42,10 @@ export class NotificationMessage {
     return this.statusCodeMessage(response, "Test has been deleted");
   }
 
+  itemsDeleted(response, count: number) {
+    return this.statusCodeMessage(response, count > 1 ? `${count} tests have been deleted` : "Test has been deleted");
+  }
+
   deleteScenario(response) {
     return this.statusCodeMessage(response, "Scenario has been deleted");
   }

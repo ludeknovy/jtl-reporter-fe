@@ -6,6 +6,7 @@ import { ItemsService } from "src/app/items.service";
 import { ScenarioService } from "src/app/scenario.service";
 import { catchError } from "rxjs/operators";
 import { of } from "rxjs";
+import { NotificationMessage } from "src/app/notification/notification-messages";
 
 @Component({
     selector: "app-batch-delete-item",
@@ -27,6 +28,7 @@ export class BatchDeleteItemComponent {
     private itemsService: ItemsService,
     private itemApiService: ItemsApiService,
     private scenarioService: ScenarioService,
+    private notification: NotificationMessage,
   ) {
     this.deleteCheck = new FormControl("", [
       Validators.required,
@@ -44,19 +46,20 @@ export class BatchDeleteItemComponent {
   onSubmit() {
     if (!this.myform.valid) return;
 
+    const count = this.selectedIds.length;
     this.itemApiService.deleteItems(this.selectedIds, this.scenarioName, this.projectName)
       .pipe(catchError(r => of(r)))
       .subscribe(res => {
+        const message = this.notification.itemsDeleted(res, count);
         if (res.status >= 200 && res.status < 300) {
           this.itemsService.fetchItems(this.projectName, this.scenarioName);
           this.scenarioService.fetchScenarioTrends(this.projectName, this.scenarioName);
-          const count = this.selectedIds.length;
-          const msg = count > 1 ? `${count} tests have been deleted` : "Test has been deleted";
-          this.itemApiService.setData({ success: true, message: msg });
           this.deleted.emit();
         }
-        this.myform.reset();
-        this.modalService.dismissAll();
+        this.itemApiService.setData(message);
       });
+    // Close right away (like DeleteItemComponent) so a second click cannot resubmit
+    this.myform.reset();
+    this.modalService.dismissAll();
   }
 }

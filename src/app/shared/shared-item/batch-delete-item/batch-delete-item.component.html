@@ -24,6 +24,6 @@
   </form>
 </ng-template>
 
-<button class="btn btn-sm btn-danger me-2" (click)="open(content)">
+<button *userRole="'operator'" class="btn btn-sm btn-danger me-2" (click)="open(content)">
   Delete selected ({{ selectedIds.length }})
 </button>

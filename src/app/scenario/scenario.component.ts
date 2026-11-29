@@ -65,6 +65,12 @@ export class ScenarioComponent implements OnInit, OnDestroy {
     this.selectedItems.clear();
   }
 
+  onBatchDeleted(): void {
+    this.clearSelection();
+    // fetchItems reloads from offset 0, keep the paginator in sync
+    this.page = 1;
+  }
+
   constructor(
     private route: ActivatedRoute,
     private scenarioService: ScenarioService,
@@ -108,11 +114,16 @@ export class ScenarioComponent implements OnInit, OnDestroy {
         }
         this.cdr.detectChanges();
       })
-      this.environment$ = this.environmentService.environment$.subscribe(value => this.page = 1);
+      this.environment$ = this.environmentService.environment$.subscribe(() => {
+        this.page = 1;
+        this.clearSelection();
+      });
 
       this.route.params.pipe<any>(
         switchMap(routeParams => {
           this.params = routeParams;
+          this.page = 1;
+          this.clearSelection();
           this.sharedMainBarService.setProjectName(this.params.projectName);
           this.scenarioApiService.getScenario(this.params.projectName, this.params.scenarioName).subscribe(_ => {
             this.validationEnabled = this.isValidationEnabled(_.zeroErrorToleranceEnabled, _.minTestDuration)
@@ -129,6 +140,9 @@ export class ScenarioComponent implements OnInit, OnDestroy {
           const processingItems = inprogress.map((item) => item.id);
           const reloadItems = !this.currentProcessingItems.every((id) => processingItems.includes(id));
           if (reloadItems) {
+            // reload starts again from offset 0, keep paginator and selection in sync
+            this.page = 1;
+            this.clearSelection();
             this.itemsService.fetchItems(this.params.projectName, this.params.scenarioName, { limit: LIMIT, offset: 0 });
             this.scenarioService.fetchScenarioTrends(this.params.projectName, this.params.scenarioName);
             this.scenarioService.fetchEnvironments(this.params.projectName, this.params.scenarioName);
@@ -153,6 +167,7 @@ export class ScenarioComponent implements OnInit, OnDestroy {
 
 
   loadMore() {
+    this.clearSelection();
     const offset = (this.page - 1) * OFFSET;
     this.itemsService.fetchItems(this.params.projectName, this.params.scenarioName, { limit: LIMIT, offset });
   }

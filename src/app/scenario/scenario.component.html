@@ -51,7 +51,7 @@
                     [selectedIds]="selectedIds"
                     [projectName]="params.projectName"
                     [scenarioName]="params.scenarioName"
-                    (deleted)="clearSelection()">
+                    (deleted)="onBatchDeleted()">
                   </app-batch-delete-item>
                   <button class="btn btn-sm btn-link" (click)="clearSelection()">Cancel</button>
                 </div>

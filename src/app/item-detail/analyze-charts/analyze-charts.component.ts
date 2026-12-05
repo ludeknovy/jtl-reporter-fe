@@ -19,7 +19,6 @@ export class AnalyzeChartsComponent implements OnInit, OnChanges {
   @Input() params: { projectName: string, scenarioName: string, id: string };
   @Input() chartLines: ChartLine;
   @Input() isAnonymous: boolean;
-  @Input() showPerformanceAnalysisLines;
   Highcharts: typeof Highcharts = Highcharts;
   customChartsOptions = {
     ...customChartSettings(), series: []
@@ -35,7 +34,7 @@ export class AnalyzeChartsComponent implements OnInit, OnChanges {
   ]);
   preloadedSeries;
   isTemporaryChart = false;
-  private performanceAnalysisData;
+  private temporaryChartData;
 
   constructor(
     private itemApiService: ItemsApiService,
@@ -46,8 +45,8 @@ export class AnalyzeChartsComponent implements OnInit, OnChanges {
   }
 
   ngOnChanges(changes: SimpleChanges) {
-    if (changes.chartLines && this.performanceAnalysisData) {
-      this.updatePerformanceAnalysisChart(this.performanceAnalysisData);
+    if (changes.chartLines && this.temporaryChartData) {
+      this.updateTemporaryChart(this.temporaryChartData);
     }
   }
 
@@ -55,9 +54,9 @@ export class AnalyzeChartsComponent implements OnInit, OnChanges {
     // this needs to be initialized for both anonymous and logged-in user
     this.analyzeChartService.currentData.subscribe(data => {
       if (data) {
-        this.performanceAnalysisData = data;
+        this.temporaryChartData = data;
         this.isTemporaryChart = true;
-        this.updatePerformanceAnalysisChart(data);
+        this.updateTemporaryChart(data);
       }
     });
 
@@ -70,7 +69,7 @@ export class AnalyzeChartsComponent implements OnInit, OnChanges {
       .fetchItemChartSettings(this.params.projectName, this.params.scenarioName, this.params.id)
       .subscribe(_ => {
         this.preloadedSeries = _;
-        // Do not overwrite a label chart requested from Performance Analysis
+        // Do not overwrite a temporary label chart
         // when the saved chart settings response arrives after that request.
         if (!this.isTemporaryChart) {
           this.updateChart(_);
@@ -80,7 +79,7 @@ export class AnalyzeChartsComponent implements OnInit, OnChanges {
 
   }
 
-  private updatePerformanceAnalysisChart(data) {
+  private updateTemporaryChart(data) {
     if (!this.chartLines?.labels) {
       return;
     }

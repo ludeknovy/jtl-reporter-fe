@@ -1,5 +1,4 @@
 export interface Scenario {
-  analysisEnabled: boolean;
   zeroErrorToleranceEnabled: boolean;
   minTestDuration: boolean;
   name: string;

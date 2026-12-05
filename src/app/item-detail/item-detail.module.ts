@@ -4,7 +4,6 @@ import { ItemDetailComponent } from "./item-detail.component";
 import { NgbModule } from "@ng-bootstrap/ng-bootstrap";
 import { RequestStatsComponent } from "./request-stats/request-stats.component";
 import { ThresholdsAlertComponent } from "./thresholds-alert/thresholds-alert.component";
-import { PerformanceAnalysisComponent } from "./performance-analysis/performance-analysis.component";
 import { AuthGuard } from "../auth.guard";
 import { RouterModule, Routes } from "@angular/router";
 import { SharedItemModule } from "../shared/shared-item/shared-item.module";
@@ -42,7 +41,7 @@ const routes: Routes = [{
 
 @NgModule({
   declarations: [ItemDetailComponent, RequestStatsComponent, ThresholdsAlertComponent,
-    PerformanceAnalysisComponent, LabelChartComponent, AnalyzeChartsComponent,
+    LabelChartComponent, AnalyzeChartsComponent,
     LabelHealthComponent, LabelTrendComponent, StatsCompareComponent, AddMetricComponent, ShareComponent, DeleteShareLinkComponent,
     CreateNewShareLinkComponent, MonitoringStatsComponent, ReloadCustomChartComponent, ChartIntervalComponent, ForbiddenComponent, ThresholdFailureComponent, ZoomChartsComponent, ErrorSummaryComponent, SeparationLineComponent],
   imports: [

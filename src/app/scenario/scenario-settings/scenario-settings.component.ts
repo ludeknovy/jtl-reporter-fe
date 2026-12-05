@@ -26,7 +26,6 @@ export class SettingsScenarioComponent implements OnInit {
 
   formControls = {
     scenarioName: null,
-    analysisEnabled: null,
     percentile: null,
     errorRate: null,
     throughput: null,
@@ -180,9 +179,6 @@ export class SettingsScenarioComponent implements OnInit {
     this.formControls.enabled = new FormControl({ value: settings.thresholds.enabled, disabled: !this.hasBaselineReport }, [
       Validators.required,
     ]);
-    this.formControls.analysisEnabled = new FormControl(settings.analysisEnabled, [
-      Validators.required
-    ]);
     this.formControls.zeroErrorToleranceEnabled = new FormControl(settings.zeroErrorToleranceEnabled, [
       Validators.min(0),
       Validators.max(1000),
@@ -246,7 +242,6 @@ export class SettingsScenarioComponent implements OnInit {
   createForm() {
     this.scenarioSettingsForm = new FormGroup({
       scenarioName: this.formControls.scenarioName,
-      analysisEnabled: this.formControls.analysisEnabled,
       thresholdPercentile: this.formControls.percentile,
       thresholdEnabled: this.formControls.enabled,
       thresholdThroughput: this.formControls.throughput,
@@ -310,7 +305,6 @@ export class SettingsScenarioComponent implements OnInit {
 
       const {
         scenarioName,
-        analysisEnabled,
         thresholdEnabled,
         thresholdErrorRate,
         thresholdPercentile,
@@ -325,7 +319,6 @@ export class SettingsScenarioComponent implements OnInit {
       const { apdexEnabled, satisfyingThreshold, toleratingThreshold } = this.apdexSettingsForm.value;
       const body = {
         scenarioName,
-        analysisEnabled,
         zeroErrorToleranceEnabled,
         minTestDuration,
         keepTestRunsPeriod,

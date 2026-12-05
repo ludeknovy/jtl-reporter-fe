@@ -58,7 +58,6 @@ export class ItemDetailComponent implements OnInit, OnDestroy {
         max: 0, data: []
       }
     },
-    analysisEnabled: null,
     zeroErrorToleranceEnabled: null,
     topMetricsSettings: null,
     userSettings: null,
@@ -78,10 +77,8 @@ export class ItemDetailComponent implements OnInit, OnDestroy {
   Math: any;
   token: string;
   isAnonymous = true;
-  toggleThroughputBandFlag = false;
   chartLines;
   activeId = 1;
-  performanceAnalysisLines = null;
   totalRequests = null;
   plotRangeMin = null;
   plotRangeMax = null;
@@ -344,34 +341,6 @@ export class ItemDetailComponent implements OnInit, OnDestroy {
         return k;
       }
     }
-  }
-
-  toggleThroughputBand({ element, perfAnalysis }) {
-    this.overallChartOptions.series.forEach(series => {
-      if ([Metrics.ResponseTimeAvg, Metrics.ErrorRate, Metrics.Network].includes(series.name)) {
-        series.visible = this.toggleThroughputBandFlag;
-      }
-      if (series.name === Metrics.Throughput) {
-        if (this.toggleThroughputBandFlag) {
-          series.zones = [];
-          return;
-        }
-        series.zones = [{
-          value: this.itemData.overview.throughput,
-          color: "#e74c3c"
-        }];
-      }
-    });
-
-    if (!this.toggleThroughputBandFlag) {
-      element.textContent = "Hide in chart";
-      this.toggleThroughputBandFlag = true;
-    } else {
-      element.textContent = "Display in chart";
-      this.overallChartOptions.xAxis.plotBands = null;
-      this.toggleThroughputBandFlag = false;
-    }
-    this.updateChartFlag = true;
   }
 
   convertBytesToMbps(bytes) {

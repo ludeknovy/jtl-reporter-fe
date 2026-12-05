@@ -65,7 +65,6 @@ describe("RequestStatsCompareComponent", () => {
         errorRate: 0,
         throughput: 100
       },
-      analysisEnabled: false,
       userSettings: {
         requestStats: {
           avg: true,

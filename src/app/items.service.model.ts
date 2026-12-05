@@ -27,7 +27,6 @@ export enum ReportStatus {
 
 export interface ItemDetail {
   overview: ItemOverview;
-  analysisEnabled: boolean;
   zeroErrorToleranceEnabled: boolean;
   reportStatus: ReportStatus;
   monitoring: {
